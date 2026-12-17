@@ -1,0 +1,20 @@
+{
+  "name": "uas-bucket-storage",
+  "version": "1.0.0",
+  "description": "Aplikasi simulasi Bucket Storage berbasis web untuk pengelolaan dokumen akademik institusi pendidikan (UAS Cloud Computing).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

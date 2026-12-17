@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bucket Storage — Sistem Penyimpanan Cloud Akademik</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Kiri -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <h1 class="brand-title">Bucket Storage</h1>
+          <span id="storageModeBadge" class="mode-badge" title="Mode penyimpanan aktif">...</span>
+        </div>
+        <button id="btnOpenCreateBucket" class="btn btn-primary btn-block" type="button">
+          Buat bucket
+        </button>
+      </div>
+
+      <nav class="bucket-list" id="bucketList" aria-label="Daftar Bucket">
+        <!-- Daftar bucket dirender oleh JS -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <span id="totalUsageText">Total terpakai: 0 B di 0 bucket</span>
+      </div>
+    </aside>
+
+    <!-- Area Utama Kanan -->
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div id="activeBucketTitle" class="active-bucket-title">Pilih atau buat bucket</div>
+          <nav id="breadcrumbs" class="breadcrumbs" aria-label="Lokasi folder"></nav>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="search-box">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Cari nama..."
+              aria-label="Cari file berdasarkan nama"
+              autocomplete="off"
+            />
+            <select id="searchScope" class="search-scope" aria-label="Cakupan pencarian">
+              <option value="all">Semua bucket</option>
+              <option value="current">Bucket ini</option>
+            </select>
+          </div>
+
+          <button id="btnNewFolder" class="btn btn-outline" type="button" disabled>
+            Folder baru
+          </button>
+          <button id="btnUploadFile" class="btn btn-primary" type="button" disabled>
+            Unggah file
+          </button>
+          <button id="btnDeleteBucket" class="btn btn-danger" type="button" disabled>
+            Hapus bucket
+          </button>
+          <input
+            id="fileInput"
+            type="file"
+            multiple
+            accept=".pdf,.docx,.xlsx,.jpg,.jpeg"
+            hidden
+          />
+        </div>
+      </header>
+
+      <section class="workspace">
+        <!-- Dropzone -->
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Area seret dan lepas file">
+          <p id="dropzoneText">Pilih bucket terlebih dahulu untuk mengunggah file.</p>
+          <span class="dropzone-hint">Format didukung: PDF, DOCX, XLSX, JPG (maks. 4 MB per file)</span>
+        </div>
+
+        <!-- Konten Folder & File / Hasil Pencarian -->
+        <div id="contentArea" class="content-area">
+          <div class="empty-state">
+            Belum ada bucket yang dipilih. Klik <strong>Buat bucket</strong> di sebelah kiri untuk memulai.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Buat Bucket -->
+  <dialog id="modalCreateBucket" class="modal">
+    <form id="formCreateBucket" class="modal-card">
+      <h2>Buat Bucket Baru</h2>
+      <p class="modal-desc">Gunakan huruf kecil, angka, dan tanda hubung (contoh: <code>bucket-akademik</code>).</p>
+      <label class="field">
+        <span>Nama Bucket</span>
+        <input id="inputBucketName" type="text" required placeholder="bucket-akademik" pattern="[a-z0-9][a-z0-9-]{1,61}[a-z0-9]" />
+      </label>
+      <label class="field">
+        <span>Deskripsi (Opsional)</span>
+        <input id="inputBucketDesc" type="text" placeholder="Penyimpanan data mahasiswa" />
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close-modal>Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Bucket</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal Buat Folder -->
+  <dialog id="modalCreateFolder" class="modal">
+    <form id="formCreateFolder" class="modal-card">
+      <h2>Buat Folder Baru</h2>
+      <p class="modal-desc">Folder akan dibuat di lokasi saat ini (contoh: <code>Data_Mahasiswa</code>).</p>
+      <label class="field">
+        <span>Nama Folder</span>
+        <input id="inputFolderName" type="text" required placeholder="Data_Mahasiswa" />
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close-modal>Batal</button>
+        <button type="submit" class="btn btn-primary">Buat Folder</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
